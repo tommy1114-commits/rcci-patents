@@ -1106,31 +1106,48 @@
     }
   }
 
-  // 嵌入模式（iframe）自動向父視窗回報內容高度（選用，供官網自適應高度使用）
+  // 以內容本身量測高度，避免 body.scrollHeight 被外層 iframe 舊高度撐住。
+  let lastEmbedHeight = 0;
+  let embedResizeFrame = 0;
+
   function notifyParentHeight() {
     if (!document.documentElement.classList.contains('is-embedded')) return;
-    try {
-      if (window.parent && window.parent !== window) {
-        const contentEl = document.getElementById('print_parts') || document.body;
-        const height = Math.max(
-          contentEl ? Math.ceil(contentEl.scrollHeight) : 0,
-          document.body ? Math.ceil(document.body.scrollHeight) : 0
-        );
-        window.parent.postMessage({ type: 'rcci-patents-resize', height }, '*');
-      }
-    } catch (e) {}
+    if (window.parent === window) return;
+    const contentEl = document.querySelector('.main');
+    if (!contentEl) return;
+    const height = Math.ceil(contentEl.getBoundingClientRect().bottom + window.scrollY);
+    if (!Number.isFinite(height) || height <= 0 || height === lastEmbedHeight) return;
+    lastEmbedHeight = height;
+    window.parent.postMessage({ type: 'rcci-patents-resize', height }, '*');
   }
 
   function setupEmbedAutoResize() {
     if (!document.documentElement.classList.contains('is-embedded')) return;
-    notifyParentHeight();
-    window.addEventListener('resize', notifyParentHeight);
-    if (typeof ResizeObserver !== 'undefined' && document.body) {
-      const ro = new ResizeObserver(() => notifyParentHeight());
-      ro.observe(document.body);
+    const scheduleResize = () => {
+      if (embedResizeFrame) return;
+      embedResizeFrame = window.requestAnimationFrame(() => {
+        embedResizeFrame = 0;
+        notifyParentHeight();
+      });
+    };
+    scheduleResize();
+    window.addEventListener('resize', scheduleResize);
+    window.addEventListener('load', scheduleResize);
+    window.addEventListener('message', (event) => {
+      if (event.source !== window.parent || !event.data ||
+          event.data.type !== 'rcci-patents-request-height') return;
+      lastEmbedHeight = 0;
+      scheduleResize();
+    });
+    const contentEl = document.querySelector('.main');
+    if (typeof ResizeObserver !== 'undefined' && contentEl) {
+      const ro = new ResizeObserver(scheduleResize);
+      ro.observe(contentEl);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleResize);
     }
   }
-
   // DOM 載入後執行初始化
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {

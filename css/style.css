@@ -8,6 +8,10 @@
   --rcci-green: #496b56;
   --rcci-green-hover: #3a5544;
   --rcci-green-light: #f0f5f2;
+  /* 與中心測試官網側欄選單一致的操作控制色 */
+  --control-blue: #2f4b66;
+  --control-blue-hover: #253c52;
+  --control-blue-light: #edf3f8;
   --rcci-gray: #58616a;
   --rcci-bg: #f7f6f4;
   --rcci-accent: #a36f75;
@@ -730,8 +734,8 @@ button:focus-visible, a:focus-visible {
 }
 
 .search-input:focus {
-  border-color: var(--rcci-green);
-  box-shadow: 0 0 0 3px rgba(73, 107, 86, 0.12);
+  border-color: var(--control-blue);
+  box-shadow: 0 0 0 3px rgba(47, 75, 102, 0.18);
 }
 
 .search-clear {
@@ -782,14 +786,14 @@ button:focus-visible, a:focus-visible {
 }
 
 .filter-btn:hover {
-  background-color: var(--rcci-bg);
+  background-color: var(--control-blue-light);
   border-color: #cbd5e1;
-  color: var(--rcci-green);
+  color: var(--control-blue);
 }
 
 .filter-btn.active {
-  background-color: var(--rcci-green);
-  border-color: var(--rcci-green);
+  background-color: var(--control-blue);
+  border-color: var(--control-blue);
   color: #ffffff;
 }
 
@@ -836,20 +840,31 @@ button:focus-visible, a:focus-visible {
 
 .view-btn:hover {
   color: var(--text-main);
-  background: var(--rcci-bg);
+  background: var(--control-blue-light);
 }
 
 .view-btn.active {
-  background-color: var(--rcci-green);
+  background-color: var(--control-blue);
   color: #ffffff;
 }
 
 .view-btn:focus-visible {
-  outline: 2px solid var(--rcci-green);
+  outline: 2px solid var(--control-blue);
   outline-offset: -2px;
   z-index: 1;
 }
 
+/* 保持選取按鈕在滑鼠移入時的白字對比，並提供鍵盤焦點。 */
+.filter-btn.active:hover,
+.view-btn.active:hover {
+  background-color: var(--control-blue-hover);
+  color: #ffffff;
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--control-blue);
+  outline-offset: 2px;
+}
 /* ==============================================================================
    領域色彩與主題變數綁定 (Domain Theme Classes)
    ============================================================================== */
