@@ -1,4 +1,4 @@
-﻿/**
+/**
  * RCCI 智財與技術成果專區 - 前端核心應用控制器
  * 整合官方網站 (https://rcci.test.sinica.edu.tw/) 內頁共用版型標準
  * Research Center for Critical Issues | Academia Sinica
@@ -321,11 +321,7 @@
     }
 
     // 監聽 URL Hash 變更
-    window.addEventListener('hashchange', handleHashRouting);
-
-    // Phase 2: ????曉?批??
-    initPlayerControls();
-  }
+    window.addEventListener('hashchange', handleHashRouting);}
 
   // 處理 URL Hash 路由切換
   function handleHashRouting() {
@@ -1110,44 +1106,40 @@
     }
   }
 
+  // 嵌入模式（iframe）自動向父視窗回報內容高度（選用，供官網自適應高度使用）
+  function notifyParentHeight() {
+    if (!document.documentElement.classList.contains('is-embedded')) return;
+    try {
+      if (window.parent && window.parent !== window) {
+        const contentEl = document.getElementById('print_parts') || document.body;
+        const height = Math.max(
+          contentEl ? Math.ceil(contentEl.scrollHeight) : 0,
+          document.body ? Math.ceil(document.body.scrollHeight) : 0
+        );
+        window.parent.postMessage({ type: 'rcci-patents-resize', height }, '*');
+      }
+    } catch (e) {}
+  }
+
+  function setupEmbedAutoResize() {
+    if (!document.documentElement.classList.contains('is-embedded')) return;
+    notifyParentHeight();
+    window.addEventListener('resize', notifyParentHeight);
+    if (typeof ResizeObserver !== 'undefined' && document.body) {
+      const ro = new ResizeObserver(() => notifyParentHeight());
+      ro.observe(document.body);
+    }
+  }
+
   // DOM 載入後執行初始化
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', () => {
+      init();
+      setupEmbedAutoResize();
+    });
   } else {
     init();
+    setupEmbedAutoResize();
   }
-
-
-  // Phase 2: Cassette Player Control & Insertion Animation
-  const playerState = {
-    isPlaying: true,
-    isAnimating: false
-  };
-
-  function setPlayerPlaying(isPlaying) {
-    playerState.isPlaying = isPlaying;
-    if (elements.playerStatusLed) {
-      elements.playerStatusLed.className = isPlaying ? 'player-led active' : 'player-led paused';
-    }
-    if (elements.playerLedLabel) {
-      elements.playerLedLabel.textContent = isPlaying ? 'PLAYING' : 'PAUSED';
-    }
-    if (elements.deckWheelLeft && elements.deckWheelRight) {
-      elements.deckWheelLeft.className = isPlaying ? 'deck-sprocket left playing' : 'deck-sprocket left paused';
-      elements.deckWheelRight.className = isPlaying ? 'deck-sprocket right playing' : 'deck-sprocket right paused';
-    }
-    if (elements.btnPlayerToggle) {
-      elements.btnPlayerToggle.className = isPlaying ? 'player-btn btn-play-pause playing' : 'player-btn btn-play-pause paused';
-      if (elements.playerToggleIcon) {
-        elements.playerToggleIcon.className = isPlaying ? 'fas fa-pause' : 'fas fa-play';
-      }
-    }
-    if (elements.playerModeText) {
-      elements.playerModeText.textContent = isPlaying ? 'PLAYING' : 'PAUSED';
-      elements.playerModeText.className = isPlaying ? 'oled-mode' : 'oled-mode paused';
-    }
-  }
-
-  
 
 })();

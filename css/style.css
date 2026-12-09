@@ -1,4 +1,4 @@
-﻿/* ==============================================================================
+/* ==============================================================================
    中央研究院 關鍵議題研究中心 (RCCI) - 智財與技術成果專區
    官網內頁共用樣式整合版 (Official Inner-Page Template Alignment)
    ============================================================================== */
@@ -2429,4 +2429,78 @@ button:focus-visible, a:focus-visible {
   .content-box {
     padding: 16px;
   }
+}
+
+/* ==============================================================================
+   官網 iframe 嵌入模式 (Auto-detected via html.is-embedded 或 ?embed=1)
+   自動隱藏與外層官網重複的頁首、麵包屑、左側選單、標題分享列與頁尾
+   ============================================================================== */
+html.is-embedded,
+html.is-embedded body.rcci-official-theme {
+  background-color: #ffffff;
+  min-height: auto;
+  overflow-x: hidden;
+}
+
+html.is-embedded #header,
+html.is-embedded #footer,
+html.is-embedded .page-header,
+html.is-embedded .col-sidebar,
+html.is-embedded .page-title-row,
+html.is-embedded .title-divider {
+  display: none !important;
+}
+
+html.is-embedded .body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html.is-embedded .main {
+  min-height: auto !important;
+  padding-top: 0 !important;
+  padding-bottom: 16px !important;
+  background-color: #ffffff;
+}
+
+html.is-embedded .container.page {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 !important;
+}
+
+html.is-embedded .page-layout-row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+html.is-embedded .col-main-content {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 2px !important;
+  padding-right: 2px !important;
+}
+
+html.is-embedded .controls-bar {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+html.is-embedded .controls-filter-wrap {
+  min-width: 0;
+}
+
+html.is-embedded .card3d-stage {
+  margin-bottom: 8px;
+}
+
+html.is-embedded .detail-top-action {
+  margin-top: 2px;
 }

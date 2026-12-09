@@ -17,8 +17,28 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
+  <!-- 自動偵測是否被官網 iframe 嵌入（渲染前即刻套用，避免頁首頁尾閃爍） -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var embedParam = params.get('embed');
+        if (embedParam === '0' || embedParam === 'false') return;
+        var inIframe = false;
+        try {
+          inIframe = window.self !== window.top;
+        } catch (e) {
+          inIframe = true;
+        }
+        if (inIframe || embedParam === '1' || embedParam === 'true' || params.get('mode') === 'embed') {
+          document.documentElement.classList.add('is-embedded');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- 主樣式表 -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261209_01">
 </head>
 <body class="rcci-official-theme">
 
@@ -553,7 +573,7 @@
   <!-- 智慧腳本載入器 -->
   <script>
     (function () {
-      const v = '20261019_01';
+      const v = '20261209_01';
       function loadScript(name) {
         return new Promise(function (resolve) {
           const s = document.createElement('script');
