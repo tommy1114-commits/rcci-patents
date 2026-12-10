@@ -8,8 +8,8 @@ const APP_CONFIG = {
   "driveFolderUrl": "https://drive.google.com/drive/folders/1HpQXZPQeb-KTMQWGT3gU8u6ucDyGqM-j",
   "targetFileName": "RCCI-IP",
   "driveApiUrl": "",
-  "localCacheKey": "rcci_patent_csv_cache_946f3f4b55b3",
-  "lastSyncKey": "rcci_last_csv_sync_time_946f3f4b55b3"
+  "localCacheKey": "rcci_patent_csv_cache_36783854bd3b",
+  "lastSyncKey": "rcci_last_csv_sync_time_36783854bd3b"
 };
 
 const PRESET_ABSTRACTS = {
@@ -667,7 +667,7 @@ const SNAPSHOT_APPLICATIONS = [
     "申請號": "112127426",
     "公開日": "",
     "公開號": "",
-    "專利號": "I 905526",
+    "專利號": "I905526",
     "最新官方來文日": "",
     "下一期限": "",
     "剩餘天數": "",
@@ -1015,10 +1015,10 @@ const SNAPSHOT_APPLICATIONS = [
     "備註": "已申請",
     "案件關係": "同族案",
     "申請日": "2026-06-22",
-    "申請號": "",
+    "申請號": "2026-002155",
     "公開日": "",
     "公開號": "",
-    "專利號": "",
+    "專利號": "JP3257128U",
     "最新官方來文日": "",
     "下一期限": "",
     "剩餘天數": "",
